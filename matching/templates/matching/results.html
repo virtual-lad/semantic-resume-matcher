@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Match Results — Resume Matcher{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1 class="h3 mb-1">Top matches</h1>
+        <p class="text-muted small mb-0">Source: {{ source_label }}</p>
+    </div>
+    {% if back_url %}<a href="{{ back_url }}" class="btn btn-outline-secondary btn-sm">&larr; Back</a>{% endif %}
+</div>
+
+{% if source_preview %}
+    <details class="mb-4">
+        <summary class="small text-muted">Show input text</summary>
+        <div class="text-preview mt-2">{{ source_preview }}</div>
+    </details>
+{% endif %}
+
+{% if warning %}
+    <div class="alert alert-warning">{{ warning }}</div>
+{% endif %}
+
+{% if results %}
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+        {% for r in results %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h2 class="h5 mb-0">{{ r.job.title }}</h2>
+                            <span class="badge bg-primary score-badge">{{ r.similarity_pct }}%</span>
+                        </div>
+                        <p class="text-muted small mb-2">
+                            {{ r.job.company }}{% if r.job.location %} · {{ r.job.location }}{% endif %}
+                        </p>
+                        <div class="progress mb-3" style="height: 6px;">
+                            <div class="progress-bar" role="progressbar"
+                                 style="width: {{ r.similarity_pct }}%"
+                                 aria-valuenow="{{ r.similarity_pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <p class="small">{{ r.job.description|truncatechars:200 }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 pt-0">
+                        <a href="{% url 'jobs:detail' r.job.pk %}" class="btn btn-sm btn-outline-primary">View job</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <p class="text-muted small mt-4">
+        Match scores help you identify the jobs that best fit your profile. Higher scores generally represent more
+        relevant opportunities.
+    </p>
+{% elif not warning %}
+    <div class="alert alert-info">
+        No matches found. Kindly contact admin to request for more Jobs.
+    </div>
+{% endif %}
+{% endblock %}

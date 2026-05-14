@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Slow down — Resume Matcher{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-5 mb-3">Easy there 👋</h1>
+    <p class="lead">You've hit the per-hour limit for this action.</p>
+    <p class="text-muted">Limits exist because the app has no login — they keep storage and the vector DB healthy. Try again in an hour.</p>
+    <a class="btn btn-primary mt-3" href="{% url 'core:home' %}">Back to home</a>
+</div>
+{% endblock %}

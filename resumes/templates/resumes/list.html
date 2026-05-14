@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}My Resumes — Resume Matcher{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+        <h1 class="h3 mb-1">Stored Resumes</h1>
+        <p class="text-muted mb-0">All uploads. Automatically purged after 24 hours.</p>
+    </div>
+    <a href="{% url 'resumes:upload' %}" class="btn btn-primary">Upload another</a>
+</div>
+
+{% if resumes %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>File</th>
+                    <th>Uploaded</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for resume in resumes %}
+                    <tr>
+                        <td>
+                            <strong>{{ resume.original_name|default:"(no name)" }}</strong>
+                            <div class="small text-muted">Vector id: <code>{{ resume.qdrant_point_id }}</code></div>
+                        </td>
+                        <td>{{ resume.created_at|date:"Y-m-d H:i" }}</td>
+                        <td class="text-end">
+                            <a href="{% url 'resumes:detail' resume.pk %}" class="btn btn-sm btn-outline-secondary">View</a>
+                            <a href="{% url 'resumes:matches' resume.pk %}" class="btn btn-sm btn-outline-primary">Matches</a>
+                            <form action="{% url 'resumes:delete' resume.pk %}" method="post" class="d-inline">
+                                {% csrf_token %}
+                                <button class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Delete this resume? The file and its vector will be removed.');">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="alert alert-info">No resumes uploaded yet. <a href="{% url 'resumes:upload' %}">Upload one</a>.</div>
+{% endif %}
+{% endblock %}

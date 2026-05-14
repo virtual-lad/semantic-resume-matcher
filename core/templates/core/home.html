@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Resume Matcher — Semantic Job Search{% endblock %}
+{% block content %}
+<section class="hero text-center mb-5">
+    <h1 class="display-5 fw-bold mb-3">Find the right job, semantically.</h1>
+    <p class="lead mb-0">
+        Upload your resume or describe your skills.<br>
+    </p>
+</section>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <a href="{% url 'resumes:upload' %}" class="text-decoration-none text-reset">
+            <div class="card action-card h-100">
+                <div class="card-body p-4">
+                    <h2 class="h4 mb-2">📄 Upload Resume PDF</h2>
+                    <p class="text-muted mb-3">
+                        Upload your resume and let the system find jobs that fit your profile.
+                    </p>
+                    <span class="btn btn-primary">Upload &rarr;</span>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6">
+        <a href="{% url 'matching:text_match' %}" class="text-decoration-none text-reset">
+            <div class="card action-card h-100">
+                <div class="card-body p-4">
+                    <h2 class="h4 mb-2">✍️ Enter Skills / Experience</h2>
+                    <p class="text-muted mb-3">
+                        Tell us about your skills and career interests to get personalized job recommendations.
+                    </p>
+                    <span class="btn btn-primary">Enter text &rarr;</span>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <h3 class="h6 text-uppercase text-muted">Upload Resume</h3>
+        <p class="small">
+            Upload your CV in PDF format to discover jobs that match your background and experience.
+        </p>
+    </div>
+
+    <div class="col-md-4">
+        <h3 class="h6 text-uppercase text-muted">Describe Your Skills</h3>
+        <p class="small">
+            Enter your skills, technologies, or career interests to receive personalized job recommendations.
+        </p>
+    </div>
+
+    <div class="col-md-4">
+        <h3 class="h6 text-uppercase text-muted">Explore Opportunities</h3>
+        <p class="small">
+            Browse matching jobs and find opportunities that align with your goals and strengths.
+        </p>
+    </div>
+</div>
+{% endblock %}

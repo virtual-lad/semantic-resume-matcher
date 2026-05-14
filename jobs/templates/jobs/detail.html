@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ job.title }} — Resume Matcher{% endblock %}
+{% block content %}
+<a href="{% url 'jobs:list' %}" class="text-decoration-none small text-muted">&larr; All jobs</a>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <h1 class="h3 mb-1">{{ job.title }}</h1>
+        <p class="text-muted mb-3">
+            {{ job.company }}
+            {% if job.location %} · {{ job.location }}{% endif %}
+            {% if job.salary %} · ${{ job.salary }}{% endif %}
+        </p>
+
+        <h2 class="h6 text-uppercase text-muted mt-4">Description</h2>
+        <p style="white-space: pre-wrap;">{{ job.description }}</p>
+
+        <h2 class="h6 text-uppercase text-muted mt-4">Required Skills</h2>
+        <p style="white-space: pre-wrap;">{{ job.required_skills }}</p>
+    </div>
+    <div class="card-footer bg-white d-flex gap-2">
+        <a href="{% url 'resumes:upload' %}" class="btn btn-primary btn-sm">Upload resume to match</a>
+        <a href="{% url 'matching:text_match' %}" class="btn btn-outline-primary btn-sm">Match by skills text</a>
+    </div>
+</div>
+{% endblock %}

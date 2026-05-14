@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Enter Skills — Resume Matcher{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h3 mb-3">Describe your skills &amp; experience</h1>
+        <p class="text-muted">
+            Describe your skills, technologies, or preferred role to get personalized job recommendations
+            tailored to your interests.
+        </p>
+
+        <div class="card">
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="{{ form.text.id_for_label }}" class="form-label">{{ form.text.label }}</label>
+                        {{ form.text }}
+                        {% if form.text.errors %}
+                            <div class="text-danger small mt-1">{{ form.text.errors|join:", " }}</div>
+                        {% endif %}
+                        <div class="form-text">Minimum 30 characters.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Find matching jobs</button>
+                    <a href="{% url 'core:home' %}" class="btn btn-link">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

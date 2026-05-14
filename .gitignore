@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+
+.env
+*.sqlite3
+
+media/
+!media/.gitkeep
+
+staticfiles/
+
+# Local model cache
+.cache/
+.huggingface/
+
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Claude Code local config (per-machine, do not share)
+.claude/

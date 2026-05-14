@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ resume.original_name|default:"Resume" }} — Resume Matcher{% endblock %}
+{% block content %}
+<a href="{% url 'resumes:list' %}" class="text-decoration-none small text-muted">&larr; All resumes</a>
+
+<div class="d-flex align-items-center justify-content-between mt-3 mb-3">
+    <div>
+        <h1 class="h4 mb-1">{{ resume.original_name|default:"Resume" }}</h1>
+        <p class="text-muted small mb-0">Uploaded {{ resume.created_at|date:"Y-m-d H:i" }} · scheduled for deletion 24h after upload.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a class="btn btn-primary" href="{% url 'resumes:matches' resume.pk %}">View matches</a>
+        <form method="post" action="{% url 'resumes:delete' resume.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-outline-danger"
+                    onclick="return confirm('Delete this resume?');">Delete</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h2 class="h6 text-uppercase text-muted">Extracted Text</h2>
+        <div class="text-preview">{{ resume.extracted_text|default:"(no text extracted)" }}</div>
+
+        <div class="mt-3 small text-muted">
+            Vector point id: <code>{{ resume.qdrant_point_id }}</code> ·
+            stored in the <code>resumes</code> Qdrant collection.
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Jobs — Resume Matcher{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 mb-1">All Jobs</h1>
+        <p class="text-muted mb-0">Browse open positions. Use Upload Resume or Enter Skills to find your best matches.</p>
+    </div>
+    <a href="/admin/jobs/job/add/" class="btn btn-outline-secondary btn-sm">+ Add via admin</a>
+</div>
+
+{% if jobs %}
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+        {% for job in jobs %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="h5 mb-1">{{ job.title }}</h2>
+                        <p class="text-muted small mb-2">{{ job.company }}{% if job.location %} · {{ job.location }}{% endif %}</p>
+                        <p class="card-text small">{{ job.description|truncatechars:160 }}</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 pt-0">
+                        <a href="{% url 'jobs:detail' job.pk %}" class="btn btn-sm btn-primary">View details</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+                {% endif %}
+                <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+                {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="alert alert-info">
+        No jobs yet. Run <code>python manage.py seed_jobs</code> or add jobs in the admin.
+    </div>
+{% endif %}
+{% endblock %}
